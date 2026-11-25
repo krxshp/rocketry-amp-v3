@@ -1,0 +1,70 @@
+[package]
+edition = "2024"
+name = "firmware"
+version = "0.1.0"
+
+[dependencies]
+cortex-m = { version = "0.7.7", features = [
+    "inline-asm",
+    "critical-section-single-core",
+] }
+cortex-m-rt = "0.7.5"
+crc = "3.2.1"
+defmt = "1.0.1"
+defmt-rtt-pipe = { path = "../../Rust_Monorepo/defmt-rtt-pipe", features = [
+    "disable-blocking-mode",
+] }
+embassy-executor = { git = "https://github.com/embassy-rs/embassy.git", features = [
+    "arch-cortex-m",
+    "executor-thread",
+    "defmt",
+    "nightly",
+] }
+embassy-futures = { git = "https://github.com/embassy-rs/embassy.git" }
+embassy-stm32 = { git = "https://github.com/embassy-rs/embassy.git", features = [
+    "stm32f103tb",
+    "time-driver-tim1",
+    "exti",
+    "defmt",
+    "unstable-pac",
+] }
+embassy-embedded-hal = { git = "https://github.com/embassy-rs/embassy.git" }
+embassy-sync = { git = "https://github.com/embassy-rs/embassy.git" }
+embassy-time = { git = "https://github.com/embassy-rs/embassy.git", features = [
+    "tick-hz-1_000_000",
+    "defmt",
+    "defmt-timestamp-uptime",
+] }
+panic-halt = "1.0.0"
+panic-probe = { version = "1.0.0", features = ["print-defmt"] }
+stm32-device-signature = { version = "0.3.3", features = ["stm32f1"] }
+firmware-common-new = { path = "../../Rust_Monorepo/firmware-common-new", default-features = false, features = [
+    "defmt",
+] }
+heapless = "0.8.0"
+embedded-io-async = "0.6.1"
+libm = "0.2.15"
+packed_struct = { version = "0.10.1", default-features = false, features = [
+    "use_serde",
+] }
+
+[patch.crates-io]
+embassy-sync = { git = "https://github.com/embassy-rs/embassy.git" }
+
+[[bin]]
+name = "main"
+path = "src/main.rs"
+test = false
+bench = false
+
+[profile.dev]
+debug = true
+lto = true
+opt-level = "z"
+incremental = true
+
+[profile.release]
+debug = true
+lto = true
+opt-level = "z"
+incremental = true
