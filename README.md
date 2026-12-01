@@ -1,6 +1,6 @@
 # AMP v3
 
-Avionics power board (AMP v3) for Osiris, McMaster Rocketry's 2025-2026 rocket.
+Avionics power board (AMP v3) for McMaster Rocketry's 2026-2027 rocket.
 
 This is a personal copy of a team snapshot from 25 November 2026. The original GitHub history was not available to copy, so these files are not dated as my work. Earlier team sheets in the project go back to 2024 (the ISO1044 block is dated 15 October 2024).
 
